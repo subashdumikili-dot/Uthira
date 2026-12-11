@@ -73,24 +73,6 @@ filterButtons.forEach((button) => {
     });
 });
 
-const testimonials = [
-    {
-        quote: 'Uthira gave us a clear plan, then delivered the leads we needed without hiding behind jargon.',
-        name: 'Nisha Rao',
-        role: 'Co-founder, Kaveri Organics'
-    },
-    {
-        quote: 'The team rebuilt our paid campaigns around revenue, and bookings became much more predictable.',
-        name: 'Arjun Menon',
-        role: 'Marketing Director, Brightpath Academy'
-    },
-    {
-        quote: 'Our social presence finally feels consistent. Store visits and customer conversations both increased.',
-        name: 'Maya Joseph',
-        role: 'Founder, Urban Roast'
-    }
-];
-
 const quoteBox = document.querySelector('#quote');
 const dotsBox = document.querySelector('#dots');
 
@@ -153,6 +135,8 @@ form?.addEventListener('submit', (event) => {
     const name = document.querySelector('#name');
     const email = document.querySelector('#email');
     const message = document.querySelector('#msg');
+    const phone = document.querySelector('#phone');
+    const website = document.querySelector('#website');
 
     const setError = (field, text) => {
         const error = document.querySelector(`[data-e="${field}"]`);
@@ -164,10 +148,26 @@ form?.addEventListener('submit', (event) => {
 
     setError('name', name?.value.trim() ? '' : 'Please enter your name.');
     setError('email', email?.validity.valid ? '' : 'Please enter a valid email.');
+    setError('phone', phone ? (phone.value.trim() ? '' : 'Please enter your phone number.') : '');
+    setError('website', website?.value.trim() && !website.validity.valid ? 'Please enter a valid website URL.' : '');
     setError('msg', message?.value.trim() ? '' : 'Please tell us how we can help.');
 
-    const valid = Boolean(name?.value.trim() && email?.validity.valid && message?.value.trim());
+    const valid = Boolean(
+        name?.value.trim() &&
+        email?.validity.valid &&
+        (!phone || phone.value.trim()) &&
+        (!website?.value.trim() || website.validity.valid) &&
+        message?.value.trim()
+    );
     if (!valid) return;
+
+    if (form.dataset.submitMode === 'confirmation') {
+        form.reset();
+        toast?.classList.add('show');
+        if (toast) toast.textContent = 'Thanks! Your project details have been received.';
+        window.setTimeout(() => toast?.classList.remove('show'), 3500);
+        return;
+    }
 
     toast?.classList.add('show');
     if (toast) toast.textContent = 'Opening your email app to send this enquiry.';
