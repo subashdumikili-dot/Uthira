@@ -12,14 +12,15 @@
 </head>
 
 <body>
-    <header>
+    <header class="header">
         <div class="wrap">
             <nav aria-label="Main navigation">
-                <a class="logo" href="index.html"><b>U</b>thira</a>
+                <a class="logo" href="index.html"><span
+                        style="background-color:#fc0808e8; border-radius: 20px;color:rgb(255, 255, 255);">Ut</span>hira</a>
                 <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
                 <div class="links" id="links">
-                    <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a
-                        href="work.html" aria-current="page">Work</a><a href="reviews.html">Reviews</a>
+                    <a href="index.html" aria-current="page">Home</a><a href="services.html">Services</a><a
+                        href="about.html">About</a><a href="work.html">Work</a><a href="reviews.html">Reviews</a>
                     <a class="btn blue" href="contact.html">Contact us</a>
                 </div>
             </nav>
@@ -36,53 +37,62 @@
         <section class="page-section page-tint-work">
             <div class="wrap">
                 <template>
-                <div class="filters" id="filters">
-                    <button class="chip" aria-pressed="true" data-f="all">All</button>
-                    <button class="chip" aria-pressed="false" data-f="seo">SEO</button>
-                    <button class="chip" aria-pressed="false" data-f="ads">Paid ads</button>
-                    <button class="chip" aria-pressed="false" data-f="social">Social</button>
-                </div>
-                <div class="grid" id="projs">
-                    <article class="card proj" data-c="seo">
-                        <div class="art">+212%</div>
-                        <div class="txt">
-                            <h3>Kaveri Organics</h3>
-                            <p class="tag">SEO · 8 months</p>
-                            <p>Organic traffic more than tripled after a site rebuild and content plan.</p>
-                        </div>
-                    </article>
-                    <article class="card proj" data-c="ads">
-                        <div class="art">5.1x</div>
-                        <div class="txt">
-                            <h3>Brightpath Academy</h3>
-                            <p class="tag">Paid ads · 5 months</p>
-                            <p>Return on ad spend for course enrolments across Google and Meta.</p>
-                        </div>
-                    </article>
-                    <article class="card proj" data-c="social">
-                        <div class="art">38k</div>
-                        <div class="txt">
-                            <h3>Urban Roast</h3>
-                            <p class="tag">Social · 6 months</p>
-                            <p>New followers and a 3x rise in store visits from local reels.</p>
-                        </div>
-                    </article>
-                    <article class="card proj" data-c="ads">
-                        <div class="art">-46%</div>
-                        <div class="txt">
-                            <h3>Medilink Clinics</h3>
-                            <p class="tag">Paid ads · 4 months</p>
-                            <p>Cost per booked appointment after restructuring campaigns.</p>
-                        </div>
-                    </article>
-                </div>
+                    <div class="filters" id="filters">
+                        <button class="chip" aria-pressed="true" data-f="all">All</button>
+                        <button class="chip" aria-pressed="false" data-f="seo">SEO</button>
+                        <button class="chip" aria-pressed="false" data-f="ads">Paid ads</button>
+                        <button class="chip" aria-pressed="false" data-f="social">Social</button>
+                    </div>
+                    <div class="grid" id="projs">
+                        <article class="card proj" data-c="seo">
+                            <div class="art">+212%</div>
+                            <div class="txt">
+                                <h3>Kaveri Organics</h3>
+                                <p class="tag">SEO · 8 months</p>
+                                <p>Organic traffic more than tripled after a site rebuild and content plan.</p>
+                            </div>
+                        </article>
+                        <article class="card proj" data-c="ads">
+                            <div class="art">5.1x</div>
+                            <div class="txt">
+                                <h3>Brightpath Academy</h3>
+                                <p class="tag">Paid ads · 5 months</p>
+                                <p>Return on ad spend for course enrolments across Google and Meta.</p>
+                            </div>
+                        </article>
+                        <article class="card proj" data-c="social">
+                            <div class="art">38k</div>
+                            <div class="txt">
+                                <h3>Urban Roast</h3>
+                                <p class="tag">Social · 6 months</p>
+                                <p>New followers and a 3x rise in store visits from local reels.</p>
+                            </div>
+                        </article>
+                        <article class="card proj" data-c="ads">
+                            <div class="art">-46%</div>
+                            <div class="txt">
+                                <h3>Medilink Clinics</h3>
+                                <p class="tag">Paid ads · 4 months</p>
+                                <p>Cost per booked appointment after restructuring campaigns.</p>
+                            </div>
+                        </article>
+                    </div>
                 </template>
                 <div class="company-info-grid">
                     <p>Our office is at No. 39, 2nd Floor, M N Krishna Rao Road, Basavanagudi, Bengaluru - 560004.</p>
                     <dl class="company-facts">
-                        <div class="company-fact"><dt>Email</dt><dd><a href="mailto:uthiracorp@gmail.com">uthiracorp@gmail.com</a></dd></div>
-                        <div class="company-fact"><dt>CIN</dt><dd>U43299KA2023PTC182171</dd></div>
-                        <div class="company-fact"><dt>GSTIN</dt><dd>29AADCU4692E1Z1</dd></div>
+                        <div class="company-fact">
+                            <dt>Email</dt>
+                            <dd><a href="mailto:uthiracorp@gmail.com">uthiracorp@gmail.com</a></dd>
+                        </div>
+                        <div class="company-fact">
+                            <dt>CIN</dt>
+                            <dd>U43299KA2023PTC182171</dd>
+                        </div>
+                        <div class="company-fact">
+                            <dt>GSTIN</dt>
+                            <dd>29AADCU4692E1Z1</dd>
+                        </div>
                     </dl>
                 </div>
                 <p class="cta"><a class="btn blue" href="contact.html">Contact Uthira Corp</a></p>

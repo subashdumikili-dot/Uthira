@@ -118,13 +118,58 @@ const counterObserver = new IntersectionObserver((entries, observer) => {
 
 stats.forEach((stat) => counterObserver.observe(stat));
 
-const riseObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add('in');
-    });
-}, { threshold: 0.12 });
+const testimonials = [];
 
-document.querySelectorAll('.rise').forEach((element) => riseObserver.observe(element));
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const revealSelectors = [
+    '#hero .hero-tag',
+    '#hero .hero-title',
+    '#hero .hero-desc',
+    '#hero .hero-stats',
+    '.page-intro .wrap > *',
+    '.page-section .wrap > *',
+    '.services-heading',
+    '.service-card',
+    '.company-highlight-grid > *',
+    '.home-reviews-grid > *',
+    '.home-contact-grid > *',
+    '.home-registration .wrap > *',
+    '.card',
+    '.company-fact',
+    '.split form',
+    '.home-registration form'
+];
+
+const revealElements = [];
+revealSelectors.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+        if (!element.classList.contains('rise')) element.classList.add('reveal');
+        if (index > 0) element.style.setProperty('--reveal-delay', `${Math.min(index * 80, 320)}ms`);
+        revealElements.push(element);
+    });
+});
+
+document.querySelectorAll('.rise').forEach((element) => {
+    if (!revealElements.includes(element)) revealElements.push(element);
+});
+
+if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealElements.forEach((element) => element.classList.add('in'));
+} else {
+    const riseObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px'
+    });
+
+    revealElements.forEach((element) => riseObserver.observe(element));
+}
 
 const form = document.querySelector('#form');
 const toast = document.querySelector('#toast');
